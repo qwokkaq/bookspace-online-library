@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>My Books — BOOKSPACE</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<main class="container">
+    <h1 style="margin-bottom:4px;" th:text="'Welcome, ' + ${user.name} + '!'">Welcome!</h1>
+    <p style="color:var(--muted); margin-top:0;">Here is an overview of your library account.</p>
+
+    <div class="alert alert-ok" th:if="${successMessage}" th:text="${successMessage}"></div>
+    <div class="alert alert-err" th:if="${errorMessage}" th:text="${errorMessage}"></div>
+
+    <div class="stats">
+        <div class="stat-card"><div class="stat-num" th:text="${borrowedCount}">0</div><div class="stat-label">Borrowed Books</div></div>
+        <div class="stat-card"><div class="stat-num" th:text="${overdueCount}">0</div><div class="stat-label">Overdue Books</div></div>
+        <div class="stat-card"><div class="stat-num" th:text="${returnedCount}">0</div><div class="stat-label">Returned Books</div></div>
+    </div>
+
+    <h2>Currently Borrowed</h2>
+    <div class="grid-4" style="grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));">
+        <div class="card" th:each="b : ${activeBorrowings}">
+            <div style="display:flex; justify-content:space-between; align-items:start;">
+                <div>
+                    <strong th:text="${b.book.title}">Title</strong>
+                    <div style="color:var(--muted); font-size:13px;" th:text="${b.book.author}">Author</div>
+                </div>
+                <span class="badge" th:classappend="${b.dueDate.isBefore(today)} ? ' badge-warn'"
+                      th:text="${b.dueDate.isBefore(today)} ? 'Overdue' : 'Borrowed'">Borrowed</span>
+            </div>
+            <div style="color:var(--muted); font-size:13px; margin-top:12px;">
+                <div>Borrowed: <span th:text="${b.borrowDate}"></span></div>
+                <div>Due date: <span th:text="${b.dueDate}"></span></div>
+            </div>
+            <form th:action="@{/borrowings/{id}/return(id=${b.id})}" method="post" style="margin-top:14px;">
+                <button class="btn btn-outline btn-sm" type="submit">Return Book</button>
+            </form>
+        </div>
+    </div>
+
+    <h2 style="margin-top:36px;">Borrowing History</h2>
+    <div class="table-card">
+        <table>
+            <thead>
+            <tr><th>Book Title</th><th>Borrow Date</th><th>Return Date</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+            <tr th:each="b : ${history}">
+                <td th:text="${b.book.title}"></td>
+                <td th:text="${b.borrowDate}"></td>
+                <td th:text="${b.returnDate != null ? b.returnDate : '—'}"></td>
+                <td><span class="badge" th:text="${b.status}"></span></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+</body>
+</html>

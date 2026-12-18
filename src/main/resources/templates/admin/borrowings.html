@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Admin — Borrowings</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<main class="container">
+    <h1>All Borrowing Records</h1>
+    <div class="table-card">
+        <table>
+            <thead><tr><th>User</th><th>Book</th><th>Borrow Date</th><th>Due Date</th><th>Return Date</th><th>Status</th></tr></thead>
+            <tbody>
+            <tr th:each="b : ${borrowings}">
+                <td th:text="${b.user.email}"></td>
+                <td th:text="${b.book.title}"></td>
+                <td th:text="${b.borrowDate}"></td>
+                <td th:text="${b.dueDate}"></td>
+                <td th:text="${b.returnDate != null ? b.returnDate : '—'}"></td>
+                <td><span class="badge" th:text="${b.status}"></span></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+</body>
+</html>

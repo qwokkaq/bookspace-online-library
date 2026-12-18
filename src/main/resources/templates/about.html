@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>About us — BOOKSPACE</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<main class="container">
+    <section class="about-hero">
+        <span class="about-tag">Online Library Management System</span>
+        <h1>Reading made simple, organized, and accessible.</h1>
+        <p>
+            BOOKSPACE helps students, teachers, and everyday readers discover books,
+            track loans in real time, and keep borrowing history in one clean workspace.
+        </p>
+        <div class="about-actions">
+            <a class="btn about-btn-light" th:href="@{/books}">Browse Catalog</a>
+            <a class="btn about-btn-ghost" th:href="@{/register}">Create Account</a>
+        </div>
+    </section>
+
+    <section class="about-metrics">
+        <div class="about-metric-card">
+            <div class="about-metric-num">14 days</div>
+            <div class="about-metric-label">Standard loan period</div>
+        </div>
+        <div class="about-metric-card">
+            <div class="about-metric-num">2 roles</div>
+            <div class="about-metric-label">Reader &amp; Administrator access</div>
+        </div>
+        <div class="about-metric-card">
+            <div class="about-metric-num">100%</div>
+            <div class="about-metric-label">Loan history preserved</div>
+        </div>
+    </section>
+
+    <section class="about-section">
+        <h2>What you can do here</h2>
+        <div class="about-grid-3">
+            <div class="about-card">
+                <div class="about-icon">01</div>
+                <h3>Smart Catalog &amp; Search</h3>
+                <p>Filter books by Fiction, Science, or History, check ISBN details, and see live copy availability.</p>
+            </div>
+            <div class="about-card">
+                <div class="about-icon">02</div>
+                <h3>Personal Dashboard</h3>
+                <p>Monitor active loans, due dates, overdue alerts, and past returns without losing history.</p>
+            </div>
+            <div class="about-card">
+                <div class="about-icon">03</div>
+                <h3>Librarian Controls</h3>
+                <p>Manage inventory, update copy counts, assign user roles, and audit all circulation records.</p>
+            </div>
+        </div>
+    </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${book.title}">Book Details</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<main class="container">
+    <a th:href="@{/books}" style="display:inline-block; margin-bottom:24px; font-size:14px;">← Back to Catalog</a>
+
+    <div class="alert alert-ok" th:if="${successMessage}" th:text="${successMessage}"></div>
+    <div class="alert alert-err" th:if="${errorMessage}" th:text="${errorMessage}"></div>
+
+    <div class="details-layout">
+        <div class="card">
+            <img class="cover-thumb" style="height:420px;" th:src="${book.coverUrl != null ? book.coverUrl : '/images/default-cover.png'}" alt="Cover">
+        </div>
+        <div>
+            <h1 style="margin-top:0; font-size:36px;" th:text="${book.title}">Title</h1>
+            <div class="meta-row"><span class="meta-label">Author:</span><span th:text="${book.author}"></span></div>
+            <div class="meta-row"><span class="meta-label">Category:</span><span th:text="${book.category}"></span></div>
+            <div class="meta-row"><span class="meta-label">ISBN:</span><span th:text="${book.isbn}"></span></div>
+            <div class="meta-row">
+                <span class="meta-label">Availability:</span>
+                <span th:text="${book.availableCopies > 0 ? '• ' + book.availableCopies + ' copies available' : 'Unavailable'}"></span>
+            </div>
+            <hr style="border:none; border-top:1px solid var(--border); margin:20px 0;">
+            <h3>Description</h3>
+            <p style="color:var(--muted); line-height:1.6;" th:text="${book.description}"></p>
+
+            <form sec:authorize="isAuthenticated()" th:action="@{/books/{id}/borrow(id=${book.id})}" method="post" style="margin-top:24px;">
+                <button class="btn" type="submit" th:disabled="${book.availableCopies <= 0}">Borrow Book</button>
+            </form>
+            <a sec:authorize="isAnonymous()" class="btn" th:href="@{/login}" style="margin-top:24px;">Login to Borrow</a>
+        </div>
+    </div>
+</main>
+</body>
+</html>

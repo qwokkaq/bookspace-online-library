@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Admin — Users</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<main class="container">
+    <h1>Manage Users</h1>
+    <div class="table-card">
+        <table>
+            <thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Role</th><th>Change Role</th></tr></thead>
+            <tbody>
+            <tr th:each="u : ${users}">
+                <td th:text="${u.id}"></td>
+                <td th:text="${u.name + ' ' + u.surname}"></td>
+                <td th:text="${u.email}"></td>
+                <td th:text="${u.role}"></td>
+                <td>
+                    <form th:action="@{/admin/users/{id}/role(id=${u.id})}" method="post" style="display:flex; gap:8px;">
+                        <select name="role">
+                            <option value="USER" th:selected="${u.role == 'USER'}">USER</option>
+                            <option value="ADMIN" th:selected="${u.role == 'ADMIN'}">ADMIN</option>
+                        </select>
+                        <button class="btn btn-sm" type="submit">Save</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+</body>
+</html>

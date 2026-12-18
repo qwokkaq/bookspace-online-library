@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Browse Books — BOOKSPACE</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<main class="container">
+    <h1>Browse Books</h1>
+    <p style="color:var(--muted);">Explore our collection and find your next read.</p>
+
+    <form class="search-box" th:action="@{/books}" method="get">
+        <input type="text" name="q" th:value="${query}" placeholder="Search by title or author...">
+        <input type="hidden" name="category" th:value="${activeCategory}">
+        <button class="btn" type="submit">Search</button>
+    </form>
+
+    <div class="chips">
+        <a class="chip" th:classappend="${activeCategory == ''} ? ' active'" th:href="@{/books(q=${query})}">All Books</a>
+        <a class="chip" th:classappend="${activeCategory == 'Fiction'} ? ' active'" th:href="@{/books(q=${query}, category='Fiction')}">Fiction</a>
+        <a class="chip" th:classappend="${activeCategory == 'Science'} ? ' active'" th:href="@{/books(q=${query}, category='Science')}">Science</a>
+        <a class="chip" th:classappend="${activeCategory == 'History'} ? ' active'" th:href="@{/books(q=${query}, category='History')}">History</a>
+    </div>
+
+    <div class="grid-4">
+        <div class="card" th:each="book : ${books}">
+            <img class="cover-thumb" th:src="${book.coverUrl != null ? book.coverUrl : '/images/default-cover.png'}" alt="Cover">
+            <h3 style="margin:12px 0 4px;" th:text="${book.title}">Title</h3>
+            <div style="color:var(--muted); font-size:14px;" th:text="${book.author}">Author</div>
+            <div style="font-size:12px; color:var(--muted); margin-top:4px;" th:text="${book.availableCopies + ' available'}"></div>
+            <a style="display:inline-block; margin-top:10px; font-size:13px;" th:href="@{/books/{id}(id=${book.id})}">View Details</a>
+        </div>
+    </div>
+</main>
+</body>
+</html>

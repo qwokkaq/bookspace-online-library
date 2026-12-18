@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Book Form</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<div class="auth-card" style="max-width:560px;">
+    <h1 th:text="${book.id == null ? 'Add Book' : 'Edit Book'}">Book</h1>
+    <form th:action="@{/admin/books/save}" th:object="${book}" method="post">
+        <input type="hidden" th:field="*{id}">
+        <div class="field"><label>Title</label><input type="text" th:field="*{title}" required></div>
+        <div class="field"><label>Author</label><input type="text" th:field="*{author}" required></div>
+        <div class="field"><label>Category</label><input type="text" th:field="*{category}" required></div>
+        <div class="field"><label>ISBN</label><input type="text" th:field="*{isbn}" required></div>
+        <div class="field"><label>Cover URL</label><input type="text" th:field="*{coverUrl}"></div>
+        <div class="field"><label>Total Copies</label><input type="number" min="1" th:field="*{totalCopies}" required></div>
+        <div class="field"><label>Description</label><textarea rows="4" th:field="*{description}"></textarea></div>
+        <button class="btn" type="submit">Save</button>
+        <a class="btn btn-outline" th:href="@{/admin/books}">Cancel</a>
+    </form>
+</div>
+</body>
+</html>
